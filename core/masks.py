@@ -1,8 +1,8 @@
 """
 发丝级人像遮罩模块（MediaPipe Selfie Multiclass）：
 - 半分辨率推理提速 10 倍，输出带羽化的平滑人像前景遮罩
-- 内置「帧差切镜自动检测」：口播跳剪瞬间自动重置时间平滑缓存，彻底消除硬切鬼影残影 Bug
-- 优雅降级：未安装 mediapipe 或未提供模型文件时静默返回 None，不中断渲染
+- 帧差切镜检测：硬切瞬间自动重置时间平滑缓存，保持边缘干净
+- 未安装 mediapipe 或无模型文件时返回 None，跳过遮挡步骤
 """
 from pathlib import Path
 
@@ -51,7 +51,7 @@ class PersonSegmenter:
         sw, sh = max(128, W // 2), max(128, H // 2)
         small = np.asarray(rgb_im.resize((sw, sh), Image.BILINEAR), dtype=np.uint8)
 
-        # 检测跳剪/切镜（平均像素差超过阈值时重置时间平滑，彻底避免上一镜头残影）
+        # 检测切镜并重置时间平滑，避免跨镜头残影
         if self._prev_small is not None and self._prev_small.shape == small.shape:
             diff = float(np.abs(small.astype(np.float32) - self._prev_small.astype(np.float32)).mean())
             if diff > self.cut_threshold:

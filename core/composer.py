@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-wishcut 流式分段多核并行合成引擎（杜绝单核 30 分钟卡死 & 杜绝多 GB .npy 爆内存）：
-- `--stills "1.2 4.8 8.9 11.7" --guides --sheet`：几秒输出带平台安全线与字幕带的手机总览静帧
-- `--range t0 t1`：局部渲染 30 秒样片或单个修改段落，零整片返工
-- 全片并行流式渲染：按段落边界切分任务块，每个 worker 仅流式解码自己那几秒并独立写出分块 MP4，
-  严格校验所有 FFmpeg 返回码，最后无损 concat 拼接 + 统一混音封装。
+wishcut 流式分段多核并行合成引擎：
+- `--stills "1.2 4.8 8.9 11.7" --guides --sheet`：快速输出带安全线与字幕带的预览静帧
+- `--range t0 t1`：局部渲染样片或单个修改段落
+- 全片多核流式渲染：按段落边界分块并行渲染并无损拼接，支持音效与配乐混音。
 """
 import argparse
 import math
@@ -26,7 +25,7 @@ from core import audio as A, env, glass as G, kinetic as K, masks as M, timeline
 
 
 class StreamVideo:
-    """轻量流式视频解码器：只缓存当前流窗口，绝不把整条长视频塞进内存。"""
+    """流式视频解码器：按需读取当前窗口帧，保持低内存占用。"""
 
     def __init__(self, path: str, w: int, h: int, fps: int, offset: float = 0.0, fit: str = "cover"):
         self.path = path
@@ -240,7 +239,7 @@ def draw_guides(im: Image.Image) -> Image.Image:
 
 
 def _render_chunk_worker(args_tuple):
-    """独立进程流式渲染一个时间区间并直接编码为临时分块 MP4，内存恒定且彻底零 OOM。"""
+    """独立进程流式渲染单个时间区间并输出临时分块 MP4。"""
     tl_path, mask_model, n0, n1, chunk_mp4, crf = args_tuple
     tl = TL.load_timeline(tl_path)
     W, H, FPS = int(tl["canvas"]["w"]), int(tl["canvas"]["h"]), int(tl["canvas"]["fps"])

@@ -2,10 +2,10 @@
 """
 口播粗剪与候选帧核对工具：
 1. build：按 cuts.json 生成剪映/FCP/达芬奇通用分段 FCPXML 1.9 + SRT 字幕 + 可选快速预览 MP4。
-   - 自动 48kHz 音频重采样（杜绝 44.1kHz/96kHz 崩溃）
-   - 自动探测硬件解码/编码（macOS VideoToolbox / NVIDIA NVENC / 通用 CPU 兜底）
-   - 支持 `--no-render` 秒出剪映工程（逃生舱模式）
-2. sheet：按起止时间段批量抽帧拼图，带精确秒码，跨平台字体安全兜底（不再写死 macOS Monaco.ttf）。
+   - 自动重采样至 48kHz 音频
+   - 自动探测硬件解码/编码（macOS VideoToolbox / NVIDIA NVENC / 通用 CPU）
+   - 支持 `--no-render` 快速导出剪映工程
+2. sheet：按时间段批量抽帧带秒码拼图，跨平台字体安全兜底。
 """
 import argparse
 import concurrent.futures as cf
@@ -126,7 +126,7 @@ def cmd_build(plan_path: str | Path, out_dir: str | Path, no_render: bool = Fals
 
     with tempfile.TemporaryDirectory(prefix="wishcut_rc_") as td:
         td_p = Path(td)
-        # 无论源音频是 44.1k / 48k / 96k，一律先安全重采样为 48kHz 立体声 PCM
+        # 统一重采样为 48kHz 立体声 PCM
         wav_48k = td_p / "src_48k.wav"
         a_src = Path(cfg["source_wav"]).expanduser().resolve() if cfg.get("source_wav") else src
         _run([ff, "-y", "-v", "error", "-i", str(a_src), "-vn", "-ac", "2", "-ar", str(SR), "-c:a", "pcm_s24le", str(wav_48k)])

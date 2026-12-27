@@ -1,6 +1,6 @@
 """
 贴脸逐词大字 + 发丝抠图景深遮挡 + 关键词弹簧急推与甩镜动态模糊。
-- 所有字图缓存均以不可变值 `(text, font_spec, size, color)` 为 Key，彻底避免 `id(style)` 内存复用错图 Bug。
+- 字图缓存以 `(text, font_spec, size, color)` 作为不可变键。
 - 支持横竖屏自适应与优雅降级（无遮罩时自动跳过遮挡步骤，正常出前景字）。
 """
 import math
