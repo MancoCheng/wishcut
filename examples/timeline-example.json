@@ -1,0 +1,83 @@
+{
+  "preset": "wishcut-amber",
+  "canvas": {"w": 1080, "h": 1920, "fps": 30},
+  "banned": ["不能出现在画面上的敏感词"],
+  "sources": {
+    "aroll": {"path": "media/roughcut.mp4", "offset": 0.0, "fit": "cover"},
+    "screen": {"path": "media/screen_demo.mp4", "offset": 0.0, "fit": "native"}
+  },
+  "mask_model": "models/selfie_multiclass_256x256.tflite",
+  "segments": [
+    {
+      "t0": 0.0,
+      "t1": 3.75,
+      "type": "kinetic",
+      "source": "aroll",
+      "blocks": [
+        {
+          "t0": 0.0,
+          "t1": 1.60,
+          "moves": [
+            {"t": 0.00, "cam": [540, 825, 1.12, 0.0]},
+            {"t": 0.68, "cam": [555, 815, 1.24, -1.6]}
+          ],
+          "shakes": [[0.72, 13.0]],
+          "words": [
+            {"t": 0.08, "text": "我一秒剪辑软件都没开", "size": 62, "color": "white", "cx": 360, "cy": 230, "kind": "s", "behind": false},
+            {"t": 0.72, "text": "许愿剪辑", "size": 220, "color": "accent", "cx": 540, "cy": 405, "kind": "hit", "behind": true}
+          ]
+        },
+        {
+          "t0": 1.60,
+          "t1": 3.75,
+          "moves": [
+            {"t": 1.60, "cam": [480, 820, 1.20, 1.5]},
+            {"t": 2.40, "cam": [610, 815, 1.28, -1.7]}
+          ],
+          "shakes": [[2.42, 14.0]],
+          "words": [
+            {"t": 1.70, "text": "全靠本地离线", "size": 64, "color": "white", "cx": 280, "cy": 255, "kind": "s", "behind": false},
+            {"t": 2.42, "text": "双Skill", "size": 255, "color": "accent", "cx": 540, "cy": 395, "kind": "hit", "behind": true}
+          ]
+        }
+      ]
+    },
+    {
+      "t0": 3.75,
+      "t1": 7.50,
+      "type": "glass",
+      "base": {"source": "aroll"},
+      "items": [
+        {"kind": "defocus", "t": 3.75, "dur": 3.75, "dim": 0.36},
+        {"kind": "capsule", "t": 3.85, "dur": 3.55, "x": 540, "y": 355, "badge": "01", "text": "一句话许愿 · 真实录屏"},
+        {"kind": "card", "t": 3.80, "dur": 3.60, "x": 540, "y": 760, "w": 860, "h": 580, "source": "screen", "src_start": 0.0, "pip": true, "progress": true}
+      ]
+    },
+    {
+      "t0": 7.50,
+      "t1": 10.80,
+      "type": "glass",
+      "base": {"source": "aroll"},
+      "items": [
+        {"kind": "droplet_merge", "t": 7.60, "dur": 3.10, "y": 1520, "left": "离线粗剪", "right": "视觉包装", "merged": "wishcut · 开源双 Skill"}
+      ]
+    },
+    {
+      "t0": 10.80,
+      "t1": 14.20,
+      "type": "chapter",
+      "source": "aroll",
+      "title": "核心功能",
+      "badge": "02",
+      "sub": "多核并行 · 两分钟出全片"
+    }
+  ],
+  "subtitles": {
+    "hide_in": ["kinetic"],
+    "items": [
+      {"t0": 3.80, "t1": 7.40, "text": "直接看我在本地真实演示一遍"},
+      {"t0": 7.55, "t1": 10.75, "text": "粗剪和高级包装拆成两块独立 Skill"},
+      {"t0": 10.85, "t1": 14.10, "text": "下面讲讲它解决的四个真痛点"}
+    ]
+  }
+}

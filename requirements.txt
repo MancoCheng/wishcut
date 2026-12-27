@@ -1,0 +1,11 @@
+# 核心必装依赖（极简轻量，跨 macOS / Windows / Linux 通用）
+numpy>=1.24
+Pillow>=10.0
+scipy>=1.10
+
+# 可选进阶能力（按需安装，未安装时自动优雅降级，不阻塞运行）：
+# 1. 发丝级人像遮罩（贴脸大字躲人身后）：
+#    pip install mediapipe
+# 2. 离线口播语音转写（按你的平台任选其一）：
+#    - Apple Silicon macOS: pip install mlx-whisper opencc-python-reimplemented
+#    - 通用极速 CPU（Windows / Linux / Intel Mac）: pip install sherpa-onnx faster-whisper opencc-python-reimplemented
