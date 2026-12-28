@@ -1,14 +1,19 @@
 ---
-name: wishcut-talking-head
+name: wishcut-motion-liquid-glass
 description: >-
-  口播视觉包装 Skill：为粗剪后的横/竖屏口播添加光学液态玻璃、MediaPipe 发丝遮挡贴脸大字、
+  口播液态玻璃动效包装 Skill：为粗剪后的横/竖屏口播添加光学折射液态玻璃、MediaPipe 发丝遮挡贴脸大字、
   关键词弹簧急推与甩镜、圆角录屏卡片与圆形人像小窗、音效峰值对齐和人声压低配乐，
-  支持静帧先行预览与流式多核分段渲染。当用户需要给口播做液态玻璃包装或贴脸运镜时使用。
+  支持静帧先行预览与流式多核分段渲染。当用户需要给口播做液态玻璃动效包装或贴脸运镜时使用。
 ---
 
-# wishcut-talking-head
+# wishcut-motion-liquid-glass
 
-将粗剪好的口播包装成节奏紧凑、质感统一的成片。脚本在 `<WISHCUT>/core/`，预设在 `<WISHCUT>/presets/`（默认 `wishcut-amber`，备选 `wishcut-cobalt`，也可自定义 JSON）。
+口播**液态玻璃风格**动效包装 Skill（`wishcut-motion-*` 动效系列之一）。脚本在 `<WISHCUT>/core/`，预设在 `<WISHCUT>/presets/`（默认 `wishcut-amber`，备选 `wishcut-cobalt`，也可自定义 JSON）。
+
+## 工具箱原则（兜住下限，不锁死创意）
+
+- 本 Skill 固化的是**底层光学渲染引擎、安全区护栏与静帧先行工作流**，而不是单一死模板。字体、主色、字号与镜头节奏均可通过自定义预设自由调整。
+- 当用户需要预设之外的新视觉效果（如自定义玻璃形状、多水滴融合路径或数据对比卡）时，可直接复用底层 `core/glass.py` 的 `draw_glass_field`、`smin`、`draw_glass_glyphs` 扩展渲染逻辑，先出静帧对照确认，再接入渲染。
 
 ## 四类版式分工
 
