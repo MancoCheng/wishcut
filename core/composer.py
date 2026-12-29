@@ -204,6 +204,31 @@ class FrameRenderer:
                                    badge=it.get("badge", ""), size=it.get("size"))
                 elif k == "droplet_merge":
                     G.draw_droplet_merge(fr, it["left"], it["right"], it["merged"], float(it["y"]), lt, dur, t, st)
+                elif k == "checklist":
+                    G.draw_checklist(
+                        fr, float(it.get("x", self.W / 2)), float(it.get("y", self.H * 0.42)),
+                        it.get("items", []), lt, dur, t, st,
+                        title=it.get("title", ""), badge=it.get("badge", ""),
+                        w=it.get("w"), size=it.get("size"),
+                    )
+                elif k == "metric":
+                    G.draw_metric(
+                        fr, float(it.get("x", self.W / 2)), float(it.get("y", self.H * 0.42)),
+                        lt, dur, t, st,
+                        label=it.get("label", ""),
+                        from_val=float(it.get("from_val", 0.0)), to_val=float(it.get("to_val", 100.0)),
+                        prefix=it.get("prefix", ""), suffix=it.get("suffix", ""),
+                        decimals=int(it.get("decimals", 0)), delta=it.get("delta", ""),
+                        sub=it.get("sub", ""), w=it.get("w"),
+                        left=it.get("left"), right=it.get("right"), vs=it.get("vs", "VS"),
+                    )
+                elif k == "quote":
+                    G.draw_quote(
+                        fr, float(it.get("x", self.W / 2)), float(it.get("y", self.H * 0.56)),
+                        it.get("text", ""), lt, dur, t, st,
+                        author=it.get("author", ""), source=it.get("source", ""),
+                        highlight=it.get("highlight", ""), w=it.get("w"), size=it.get("size"),
+                    )
                 elif k == "card":
                     if it.get("source"):
                         tt = float(it.get("src_start", 0.0)) + lt

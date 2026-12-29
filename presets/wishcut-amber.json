@@ -1,14 +1,14 @@
 {
   "_meta": {
     "name": "wishcut-amber",
-    "description": "江慢成默认定妆主题：寒蝉端黑体·窄黑 + 琥珀金强调色 + 光学液态玻璃 + 贴脸发丝运镜",
+    "description": "江慢成默认定妆主题：得意黑原版（字幕/玻璃组件）+ 寒蝉端黑体·窄黑（贴脸重字/章节大字）+ 琥珀金强调色 + 光学液态玻璃",
     "license": "MIT (fonts: SIL OFL 1.1)"
   },
   "fonts": {
-    "zh": "ChillDuanSans_CondensedBold.otf",
+    "zh": "SmileySans-Oblique.otf",
     "zh_heavy": "ChillDuanSans_CondensedBold.otf",
     "en_big": "Anton-Regular.ttf",
-    "en_small": "ChillDuanSans_CondensedBold.otf"
+    "en_small": "SmileySans-Oblique.otf"
   },
   "colors": {
     "white": [246, 243, 236],

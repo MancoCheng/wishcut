@@ -41,9 +41,9 @@ def main():
     style = env.load_preset(args.preset)
     bg = make_synthetic_bg()
 
-    # 4 张独立效果验证帧
+    # 7 张独立效果验证帧（覆盖原有 4 项 + 新增 3 大悬浮组件：清单板、数字/VS 指标卡、引用气泡）
     f1 = bg.copy()
-    G.draw_capsule(f1, 540, 340, "wishcut · 液态玻璃胶囊自检", 1.2, 3.0, 1.2, style, badge="OK")
+    G.draw_capsule(f1, 540, 340, "wishcut · 得意黑液态玻璃胶囊", 1.2, 3.0, 1.2, style, badge="OK")
 
     f2 = bg.copy()
     f2 = G.defocus_bg(f2, 1.0, dim=0.35)
@@ -56,12 +56,47 @@ def main():
     f3 = bg.copy()
     G.draw_droplet_merge(f3, "离线粗剪", "视觉包装", "双 Skill 丝滑融合成片", 1480, 2.0, 3.2, 2.0, style)
 
-    f4 = G.draw_chapter(bg.copy(), "许愿成片", "寒蝉端黑体 · 光学折射", "02", 1.0, 2.8, 1.0, style)
+    f4 = G.draw_chapter(bg.copy(), "许愿成片", "寒蝉重字 × 得意黑原版", "02", 1.0, 2.8, 1.0, style)
 
-    sw, sh = 432, 768
-    sheet = Image.new("RGB", (sw * 4, sh), (10, 12, 18))
-    for i, im in enumerate((f1, f2, f3, f4)):
-        sheet.paste(im.resize((sw, sh), Image.LANCZOS), (i * sw, 0))
+    f5 = bg.copy()
+    G.draw_checklist(
+        f5, 540, 1240,
+        [
+            {"text": "挑高频真痛点，不自嗨", "at": 0.3},
+            {"text": "AI 辅助 2 天跑出 MVP", "at": 0.9},
+            {"text": "把过程拍成真实内容复利", "at": 1.6},
+        ],
+        1.25, 4.0, 1.25, style, title="一人公司核心 3 步", badge="LIST", w=840,
+    )
+
+    f6 = bg.copy()
+    G.draw_metric(
+        f6, 540, 440, 1.8, 3.6, 1.8, style,
+        label="单期剪辑耗时下降", from_val=0, to_val=78, suffix="%",
+        delta="6.5h → 1.4h", sub="离线粗剪 + 代码动效复用", w=760,
+    )
+    G.draw_metric(
+        f6, 540, 1340, 1.8, 3.6, 1.8, style, w=860, vs="VS",
+        left={"label": "过去手动", "value": "6.5h", "sub": "逐帧 K 关键帧"},
+        right={"label": "AI 流水线", "value": "1.4h", "sub": "提效 78%", "highlight": True},
+    )
+
+    f7 = bg.copy()
+    G.draw_quote(
+        f7, 540, 1280,
+        "这套液态玻璃加暗夜标注，既保住了真人情绪，关键信息密度又直接拉满！",
+        1.6, 3.8, 1.6, style,
+        author="@硬核观众", source="B站热评", highlight="信息密度又直接拉满", w=860,
+    )
+
+    sw, sh = 360, 640
+    frames = (f1, f2, f3, f4, f5, f6, f7)
+    cols = 4
+    rows = 2
+    sheet = Image.new("RGB", (sw * cols, sh * rows), (10, 12, 18))
+    for i, im in enumerate(frames):
+        r, c = divmod(i, cols)
+        sheet.paste(im.resize((sw, sh), Image.LANCZOS), (c * sw, r * sh))
     out_img = out_dir / "demo_sheet.jpg"
     sheet.save(out_img, quality=92)
     print(f"自检成功！请查看：{out_img}")

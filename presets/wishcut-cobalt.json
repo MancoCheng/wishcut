@@ -5,10 +5,10 @@
     "license": "MIT (fonts: SIL OFL 1.1)"
   },
   "fonts": {
-    "zh": "ChillDuanSans_CondensedBold.otf",
+    "zh": "SmileySans-Oblique.otf",
     "zh_heavy": "ChillDuanSans_CondensedBold.otf",
     "en_big": "Anton-Regular.ttf",
-    "en_small": "ChillDuanSans_CondensedBold.otf"
+    "en_small": "SmileySans-Oblique.otf"
   },
   "colors": {
     "white": [244, 247, 252],

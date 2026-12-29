@@ -147,6 +147,21 @@ def check_timeline(tl: dict) -> tuple[list[str], list[str]]:
                 elif kind == "droplet_merge":
                     for fkey in ("left", "right", "merged"):
                         check_banned(it.get(fkey, ""), f"segment #{idx} droplet_merge.{fkey}")
+                elif kind == "checklist":
+                    check_banned(it.get("title", ""), f"segment #{idx} checklist.title")
+                    for ci, cit in enumerate(it.get("items", [])):
+                        ct = cit.get("text", "") if isinstance(cit, dict) else str(cit)
+                        check_banned(ct, f"segment #{idx} checklist.items[{ci}]")
+                elif kind == "metric":
+                    for fkey in ("label", "delta", "sub"):
+                        check_banned(str(it.get(fkey, "")), f"segment #{idx} metric.{fkey}")
+                    for side in ("left", "right"):
+                        if isinstance(it.get(side), dict):
+                            for sk in ("label", "value", "sub"):
+                                check_banned(str(it[side].get(sk, "")), f"segment #{idx} metric.{side}.{sk}")
+                elif kind == "quote":
+                    for fkey in ("author", "source", "text"):
+                        check_banned(str(it.get(fkey, "")), f"segment #{idx} quote.{fkey}")
                 elif kind == "card":
                     cx, cw = float(it.get("x", W / 2)), float(it.get("w", 800))
                     if cx - cw / 2 < sz["x_min"] - 30 or cx + cw / 2 > sz["x_max"] + 30:
