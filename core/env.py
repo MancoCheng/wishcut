@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-跨平台运行环境探测、安全并发计算、硬件编解码路由与字体解析。
+跨平台运行环境探测、安全并发计算、硬件编解码路由、抠像后端检测与字体解析。
 用法：python3 core/env.py
 """
+from __future__ import annotations
+
 import importlib.util
 import json
 import os
@@ -13,7 +15,10 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import ImageFont
+try:
+    from PIL import ImageFont
+except ImportError:
+    ImageFont = None
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = REPO_ROOT / "assets" / "fonts"
@@ -24,14 +29,21 @@ def find_tool(name: str) -> str:
     p = shutil.which(name)
     if p:
         return p
-    extra_dirs = (
-        ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]
-        if platform.system() != "Windows"
-        else [
+    if platform.system() != "Windows":
+        extra_dirs = ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]
+    else:
+        extra_dirs = [
             os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\WinGet\Links"),
+            os.path.expandvars(r"%USERPROFILE%\scoop\shims"),
+            r"C:\ProgramData\chocolatey\bin",
             r"C:\ffmpeg\bin",
         ]
-    )
+        # Also probe WinGet FFmpeg package subdirectories in case Links is not yet in PATH
+        winget_pkgs = Path(os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\WinGet\Packages"))
+        if winget_pkgs.exists():
+            for pkg in winget_pkgs.glob("Gyan.FFmpeg*"):
+                for sub in pkg.glob("**/bin"):
+                    extra_dirs.append(str(sub))
     for d in extra_dirs:
         cand = Path(d) / (name + (".exe" if platform.system() == "Windows" else ""))
         if cand.exists():
@@ -192,6 +204,18 @@ def load_preset(name_or_path: str | Path) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def cutout_backend() -> str:
+    if platform.system() == "Darwin" and shutil.which("swiftc"):
+        try:
+            if int(platform.mac_ver()[0].split(".")[0]) >= 14:
+                return "apple_vision"
+        except Exception:
+            pass
+    if has_module("rembg") and has_module("onnxruntime") and has_module("PIL"):
+        return "rembg"
+    return "none"
+
+
 def check_env_report() -> dict:
     ok_ff = ok_ffp = True
     try:
@@ -229,6 +253,7 @@ def check_env_report() -> dict:
         "optional": {
             "mediapipe_hair_mask": has_module("mediapipe"),
             "offline_asr_engines": asr_engines,
+            "cutout_backend": cutout_backend(),
         },
         "ffmpeg_caps": ffmpeg_capabilities() if ok_ff else {},
         "bundled_fonts": sorted(p.name for p in FONT_DIR.glob("*") if p.suffix.lower() in (".otf", ".ttf")),

@@ -1,0 +1,73 @@
+{
+  "aspect": "9:16",
+  "fps": 60,
+  "output": "./output/travel_beat_9x16.mp4",
+  "work_dir": "./.wishcut_work",
+  "color_grade": "ccd_film",
+  "timing": {
+    "freeze_time": 3.347,
+    "bpm": 142.86,
+    "total_duration": 10.133
+  },
+  "hero": {
+    "path": "./footage/hero.mp4",
+    "src_start": 0.0,
+    "src_end": 4.25,
+    "zoom_start": 1.0,
+    "zoom_end": 1.46,
+    "center_start": [0.5, 0.5],
+    "center_end": [0.5, 0.616],
+    "optical_flow": true,
+    "speed_ramp": {
+      "enabled": true,
+      "boost": 0.62,
+      "peak_pos": 0.72,
+      "width": 0.27
+    },
+    "cutout": {
+      "erode": 0.9,
+      "body_shadow": 0.36,
+      "foot_shadow": 0.48
+    }
+  },
+  "corners": {
+    "TL": [
+      { "path": "./footage/01.mp4", "ss": 1.0, "crop": "auto" },
+      { "path": "./footage/02.mp4", "ss": 1.6, "crop": "zoom108" },
+      { "path": "./footage/03.mp4", "ss": 3.2, "crop": "auto" },
+      { "path": "./footage/04.jpg", "crop": "top" }
+    ],
+    "TR": [
+      { "path": "./footage/05.mp4", "ss": 1.8, "crop": "auto" },
+      { "path": "./footage/06.mp4", "ss": 4.58, "crop": "lift_face" },
+      { "path": "./footage/07.mp4", "ss": 3.6, "crop": "auto" },
+      { "path": "./footage/08.mp4", "ss": 8.4, "crop": "auto" }
+    ],
+    "BL": [
+      { "path": "./footage/09.mp4", "ss": 1.35, "crop": "auto" },
+      { "path": "./footage/10.mp4", "ss": 3.8, "crop": "auto" },
+      { "path": "./footage/11.mp4", "ss": 2.52, "crop": "auto" },
+      { "path": "./footage/12.mp4", "ss": 3.1, "crop": "auto" }
+    ],
+    "BR": [
+      { "path": "./footage/13.mp4", "ss": 3.6, "crop": "auto" },
+      { "path": "./footage/14.mp4", "ss": 1.3, "crop": "auto" },
+      { "path": "./footage/15.mp4", "ss": 1.6, "crop": "auto" },
+      { "path": "./footage/16.mp4", "ss": 9.3, "crop": "auto" }
+    ]
+  },
+  "audio": {
+    "path": "./bgm/your_bgm.mp3",
+    "start": 0.0,
+    "fade_out": 0.25,
+    "master_eq": true,
+    "mute": false
+  },
+  "effects": {
+    "beat_pop": true,
+    "beat_pop_scale": 0.065,
+    "beat_pop_frames": 5,
+    "finale_zoom": 1.02,
+    "finale_zoom_start": 9.65
+  }
+}
